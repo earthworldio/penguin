@@ -1,65 +1,156 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useRef } from "react";
+import YouTube from "react-youtube";
+import "./card.css";
 
 export default function Home() {
+  const [videoEnded, setVideoEnded] = useState(false);
+
+  const handleVideoEnd = () => {
+    setVideoEnded(true);
+  };
+
+  const handleVideoReady = (event: any) => {
+    const player = event.target;
+    const duration = player.getDuration();
+    const stopTime = duration * 0.7;
+    setTimeout(() => {
+      player.stopVideo();
+      handleVideoEnd();
+    }, stopTime * 1000);
+  };
+
+  const InvitationCard = () => {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const handleOpenBook = () => {
+      setIsOpen(!isOpen);
+    };
+
+    return (
+      <div className={`book ${isOpen ? "open" : ""}`} onClick={handleOpenBook}>
+        <div
+          className="cover"
+          style={{
+            position: "relative",
+            border: "2px solid #a67c00",
+          }}
+        >
+          <img
+            src="/videos/invitation.png"
+            alt="Invitation Cover"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              borderRadius: "10px",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              color: "white",
+              textAlign: "center",
+              backgroundColor: "rgba(0, 0, 0, 0.5)",
+              padding: "0.5rem 1rem",
+              borderRadius: "5px",
+              fontWeight: "bold",
+            }}
+          >
+            Click to Open
+          </div>
+        </div>
+        <div
+          className="inside"
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            padding: "1rem",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            textAlign: "center",
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "rgba(255, 255, 255, 0.9)",
+              padding: "2rem",
+              borderRadius: "15px",
+              boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
+              width: "100%",
+            }}
+          >
+            <h2 style={{ fontSize: "1rem", fontWeight: "bold", color: "#333" }}>
+              สุขสันต์วันเกิดนะครับที่รัก
+            </h2>
+            <p
+              style={{ fontSize: "0.75rem", color: "#555", marginTop: "1rem" }}
+            >
+              ขอให้ที่รักมีความสุขเสมอยิ้มได้ในทุกๆวัน
+              <br />
+              ขอให้เธอไม่ป่วยเพราะเค้าจะป่วยใจไปด้วย
+              <br />
+              รักเธอมากนะขอบคุณที่เข้ามาทำให้วันธรรมดาของเค้ามันกลายเป็นวันพิเศษ
+              <br />
+              เเต้กเเต้ก
+            </p>
+            <button
+              style={{
+                marginTop: "2rem",
+                padding: "1rem 1.5rem",
+                border: "none",
+                borderRadius: "50px",
+                background: "linear-gradient(135deg, #f0c74c 0%, #a67c00 100%)",
+                color: "white",
+                fontWeight: "bold",
+                cursor: "pointer",
+                boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
+              }}
+            >
+              Open a gift
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="relative flex min-h-screen flex-col items-center justify-center bg-black overflow-hidden">
+      {/* YouTube Player */}
+      <YouTube
+        videoId="pKVAvLu7fO0"
+        opts={{
+          height: "100%",
+          width: "100%",
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            rel: 0,
+            showinfo: 0,
+            mute: 1,
+            loop: 0,
+          },
+        }}
+        className={`absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-1000 ${videoEnded ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+        onReady={handleVideoReady}
+      />
+      {/* Invitation Content - shows after video ends */}
+      {videoEnded && (
+        <div className="z-10 flex flex-col items-center justify-center">
+          {/* We will replace this with a proper invitation card later */}
+          <InvitationCard />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      )}
+    </main>
   );
 }
