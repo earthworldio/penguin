@@ -6,6 +6,7 @@ import "./card.css";
 
 export default function Home() {
   const [videoEnded, setVideoEnded] = useState(false);
+  const [showGift, setShowGift] = useState(false);
 
   const handleVideoEnd = () => {
     setVideoEnded(true);
@@ -104,6 +105,10 @@ export default function Home() {
               เเต้กเเต้ก
             </p>
             <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowGift(true);
+              }}
               style={{
                 marginTop: "2rem",
                 padding: "1rem 1.5rem",
@@ -144,11 +149,42 @@ export default function Home() {
         className={`absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-1000 ${videoEnded ? "opacity-0 pointer-events-none" : "opacity-100"}`}
         onReady={handleVideoReady}
       />
+
       {/* Invitation Content - shows after video ends */}
       {videoEnded && (
         <div className="z-10 flex flex-col items-center justify-center">
-          {/* We will replace this with a proper invitation card later */}
           <InvitationCard />
+        </div>
+      )}
+
+      {/* Gift Modal */}
+      {showGift && (
+        <div className="gift-modal" onClick={() => setShowGift(false)}>
+          <div
+            className="gift-modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img src="/videos/taotao.png" alt="A special gift" />
+            <button className="close-button" onClick={() => setShowGift(false)}>
+              X
+            </button>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              top: "100px",
+              left: "50%",
+              width: "100%",
+              transform: "translateX(-50%)",
+              color: "white",
+              fontSize: "2.5rem",
+              fontWeight: "bold",
+              textAlign: "center",
+              textShadow: "2px 2px 8px rgba(0, 0, 0, 0.8)",
+            }}
+          >
+            ของขวัญจากพี่เตา
+          </div>
         </div>
       )}
     </main>
